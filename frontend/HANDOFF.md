@@ -1,8 +1,5 @@
 # HANDOFF: start here
 
-> Layout: the repository root holds only `frontend/` (this folder: the website, deployed on Vercel with Root Directory = `frontend`) and `server/` (the API server, deployed on Railway with Root Directory = `server`). Notes written before the split name paths from the old root: `src/`, `public/`, `docs/`, `HANDOFF.md`, `roadmap.md` are now inside `frontend/`; `server/` is its sibling (`../server/` from here).
-
-
 Written 2026-12-14 08:34 UTC by the previous agent. The owner is short on credits: read this file, then continue. Do not repeat the research below; all of it is saved in this repository.
 
 ## The project in five lines
@@ -21,8 +18,8 @@ All in `docs/handoff/real-site/`:
 - `real-site.css`: the real stylesheet. Checked: every selector in it already exists in this project's `.site-import/captured.css`, so using the same class names gives the same look.
 - `real-emoji-icons.js.txt`: how the real site turns emoji into gold icons (ported to `src/components/hosting/emoji.tsx`).
 - `real-bot-hosting-page.html` and `real-bot-hosting-page-424px.png`: the real Bot Hosting page of the owner's demo account as rendered at 424px wide. This is the only screenshot that exists; the tab screenshots from the first visit were not kept.
-- `capture-script.py`, `look-script.py`: the Playwright scripts used (they read the login from environment variables; the page often bounces to Generate Keys, so they retry `menu` -> `Bot Hosting`).
-The owner's own demo Telegram bot (the design the hosted bot must follow: menus, wallet, UPI deposit, My Keys, referral, daily spin, support tickets, services, top buyers) is in `docs/handoff/demo-bot/`.
+- `capture-script.py.txt`, `look-script.py.txt`: the Playwright scripts used (they read the login from environment variables; the page often bounces to Generate Keys, so they retry `menu` -> `Bot Hosting`).
+The owner's own demo Telegram bot (the design the hosted bot must follow: menus, wallet, UPI deposit, My Keys, referral, daily spin, support tickets, services, top buyers) is in `server/docs/demo-bot/`.
 
 Also `docs/handoff/real-bot-hosting.md` (plain description of every screen) and `docs/handoff/real-bot-hosting-source.js.txt` (just the hosting part of the source).
 

@@ -1,8 +1,5 @@
 # Tasks
 
-> Layout: the repository root holds only `frontend/` (this folder: the website, deployed on Vercel with Root Directory = `frontend`) and `server/` (the API server, deployed on Railway with Root Directory = `server`). Notes written before the split name paths from the old root: `src/`, `public/`, `docs/`, `HANDOFF.md`, `roadmap.md` are now inside `frontend/`; `server/` is its sibling (`../server/` from here).
-
-
 ## Open (owner's list, 2026-12-14 10:42 UTC; HANDOFF.md item 4 is older than this list)
 4. Services button (shows "being set up") and Bulk Purchase on the plan screen.
 5. Clone the main admin's hosting screens (`a-host`, `a-bots` in docs/handoff/real-site/real-app-full-source.js.txt); the seller-side screens were never compared in a browser either.
@@ -17,6 +14,7 @@ Built already per the owner (in server/src/bot/): main menu, shop, Pay with Wall
 10. (2026-12-15) Production audit: not fixed, owner to decide — shop name is still "Admin Shops" (same as the supplier; asked the owner for his own name); 2FA is optional for the admin; user passwords may be 6 characters; `/health` shows version; no CSP header; payment gateways accept a "paid" answer that carries no amount (`payments.js` settle, `panelpay.js` check); Lucky Spin can be farmed with many Telegram accounts once a bot owner turns it on; the supplier's Guild ID message and launch detail text are shown as-is in bots; bot tokens/API keys are stored unencrypted. Railway: set `TRUST_PROXY_HOPS=1`, `PUBLIC_URL`, redeploy.
 
 ## Done
+- 2026-12-15 16:40 UTC: Vercel still offered "multiple services"; moved the sample bot out of the website into server/docs/demo-bot (project and ZIP v3) so the frontend folder holds only the website.
 - 2026-12-15 16:26 UTC: Vercel offered a "multiple services" setup because it found docs/handoff/demo-bot/package.json; renamed it to package.json.txt (project and ZIP v2) so only the website is detected. Not confirmed on Vercel yet.
 - 2026-12-15 16:06 UTC: owner wants only two root folders (`frontend` for Vercel, `server` for Railway). Lovable's preview needs the website at the project root, so the split is delivered as a ZIP in Files (admin-shops-two-folders.zip), not done in this project. Checked from the split copy: frontend 65 tests pass and the Vercel build produces .vercel/output; server 135 tests pass on a throwaway Postgres. Vercel Root Directory = frontend, Railway Root Directory = server. Also restored server/package.json, server/bun.lock and two demo-bot files that the 15:58 import had skipped.
 - 2026-12-15 15:58 UTC: fourth import into a new project: all files copied, qrcode.react added, SESSION_SECRET generated, BACKEND_URL set; Railway /health 200; 65 frontend tests pass; wrong login refused through the app. Owner confirmed again: Railway stays, no Lovable Cloud.

@@ -9,7 +9,7 @@ type: feature
 - The hosted bot must include all parts of the owner's demo bot: shop + wallet + My Keys + order history, referral + daily spin, support tickets, services + top buyers.
 - The reseller controls the bot from both places: the important settings on the website panel, the daily work (such as approving deposits) inside Telegram.
 - One same code runs every hosted bot; each bot is only personalised by what its buyer gave (bot name, bot token, the admin's numeric Telegram ID). A reseller or sub-seller who buys a plan gets the bot online at once under their own name.
-- The hosted bot's design must stay exactly the same as the owner's demo bot (docs/handoff/demo-bot/).
+- The hosted bot's design must stay exactly the same as the owner's demo bot (server/docs/demo-bot/).
 - Build order the owner chose: first get the bot online, then add the rest step by step. The owner will explain his own method for managing the bot's products before buying is built: ask him, do not invent it.
 - Payment inside a hosted bot is never fixed by the owner: each bot buyer enters their own gateway API in Manage My Shop → Payment, and their customers' Add Balance money goes to that buyer's account. The gateway is the owner's PanelPay (https://panelpaygateway.vercel.app/documentation). The website panel keeps its existing FamGateway.
 - Build the bot's buttons one at a time; payment (Add Balance) came first.
