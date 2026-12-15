@@ -1,0 +1,112 @@
+{
+  "source": "code-archive",
+  "backend_decision": "User confirmed in chat on 2026-12-15 16:00 UTC: keep their own Railway server; do not use Lovable Cloud.",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start frontend (src/) and Express API server (server/)",
+      "outcome": "preserve",
+      "status": "imported",
+      "next_action": "65 frontend tests pass, build OK. Server tests not run here (need a throwaway Postgres)"
+    },
+    {
+      "capability": "schema",
+      "source": "server/src/db/migrations (41 PostgreSQL tables on the source's Railway database)",
+      "outcome": "preserve on Railway (user confirmed)",
+      "status": "pending",
+      "next_action": "Stays on the user's Railway server (confirmed); nothing to import. A real sign-in check needs the owner"
+    },
+    {
+      "capability": "records",
+      "source": "Railway PostgreSQL; no export attached",
+      "outcome": "preserve on Railway (user confirmed)",
+      "status": "pending",
+      "next_action": "Stays on the user's Railway server (confirmed); nothing to import. A real sign-in check needs the owner"
+    },
+    {
+      "capability": "auth identities",
+      "source": "Railway users, managers and shared admin (server/src/auth.js)",
+      "outcome": "preserve on Railway (user confirmed)",
+      "status": "pending",
+      "next_action": "Stays on the user's Railway server (confirmed); nothing to import. A real sign-in check needs the owner"
+    },
+    {
+      "capability": "authorization",
+      "source": "Railway admin/manager/user roles and API token scopes; frontend session role checks",
+      "outcome": "preserve on Railway (user confirmed)",
+      "status": "pending",
+      "next_action": "Stays on the user's Railway server (confirmed); nothing to import. A real sign-in check needs the owner"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Two Cinzel fonts and welcome audio (asset pointers of an older project; copies in docs/handoff/media)",
+      "outcome": "re-create",
+      "status": "preserved",
+      "next_action": "Fonts and welcome sound are plain files in public/media, copied with the code"
+    },
+    {
+      "capability": "external providers",
+      "source": "FamGateway / PanelPay payments, upstream seller API, Telegram bots, called from server/",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Credentials live on the Railway server; unverified here"
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Railway /api/v1, /health, /health/ready",
+      "outcome": "preserve",
+      "status": "partial",
+      "next_action": "Railway /health answered 200 on 2026-12-15 16:00 UTC; /api/v1 unverified"
+    },
+    {
+      "capability": "callbacks",
+      "source": "FamGateway payment return URL",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Unverified"
+    },
+    {
+      "capability": "webhooks",
+      "source": "Railway /api/webhooks/famgateway, /api/telegram/:botId",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "URLs unchanged by this import; unverified"
+    },
+    {
+      "capability": "schedules",
+      "source": "Railway server cleanup interval and bot sweep",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Runs on Railway; unverified"
+    },
+    {
+      "capability": "secrets",
+      "source": "SESSION_SECRET, BACKEND_URL",
+      "outcome": "configure",
+      "status": "configured",
+      "next_action": "SESSION_SECRET generated; BACKEND_URL set to the Railway address from HANDOFF.md"
+    },
+    {
+      "capability": "cutover",
+      "source": "Frontend on Lovable; Railway ALLOWED_ORIGINS",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "After the backend choice and publish"
+    },
+    {
+      "capability": "verification",
+      "source": "Frontend tests, screens, live sign-in",
+      "outcome": "verify",
+      "status": "partial",
+      "next_action": "2026-12-15: sign-in page renders, a wrong login is refused by Railway through the app, /dashboard signed out returns to sign-in. A real admin and seller sign-in needs the owner"
+    },
+    {
+      "capability": "provider delivery, key resets, bot provisioning",
+      "source": "server/src/routes/reseller.js, manage.js",
+      "outcome": "preserve as-is (source notes say not connected)",
+      "status": "external_blocker",
+      "next_action": "Needs provider contracts"
+    }
+  ],
+  "note": "Import on 2026-12-15 of an archive that was itself a Lovable project (TanStack Start, same template). All files copied; qrcode.react added."
+}
