@@ -44,3 +44,4 @@ use the editor.
 - Server tests need a real Postgres: `TEST_DATABASE_URL=... node --test` in `server/` (a throwaway one starts via `nix shell nixpkgs#postgresql`, run as a non-root user).
 - Never edit a committed file in `server/src/db/migrations/`: the server checks each file's checksum at start. Add a new numbered file instead.
 - Further source-project notes (unverified, carried over from the import): `HANDOFF.md`, `roadmap.md`, `docs/handoff/`.
+- The website stays at the project root (Lovable's preview, build and publish read it there); the owner's two-folder layout (`frontend/` + `server/`) is produced as an export: root minus `server/` becomes `frontend/`, with `docs/DEPLOY-VERCEL.md` and `.vercelignore` adjusted. Never move `src/`, `package.json` or the config files into a subfolder here.

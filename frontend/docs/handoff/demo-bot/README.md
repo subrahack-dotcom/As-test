@@ -30,3 +30,5 @@ Checks: `npm test`, `npm run typecheck`.
 - Balances, stock and statuses change only through the SQL functions (`buy_plan`, `buy_service`, `approve_deposit`, `do_spin`, `set_service_status`).
 - Shop name, UPI ID, admin chat and spin odds live in the `settings` table.
 - `user_roles`, `has_role` and `claim_first_admin` in `schema.sql` serve an optional web dashboard; the bot does not use them.
+
+> `package.json.txt` is this sample's `package.json`, renamed so Vercel does not mistake the sample for a second service of the website. Rename it back to `package.json` before running the sample.
